@@ -1,7 +1,7 @@
 # ens-labels
 
 <!-- summary -->
-`3,429,228` unique, stop-free [labels.json](https://github.com/adraffy/ens-labels/raw/master/labels.json) (49.4MB) as of `2026-12-05` collected from ENS contract events, primary name records, and the [LabelStore](https://etherscan.io/address/0x31e5e081fe38d15b3e8214ba5cb08dc4708b70ba) (`924,323` labels through block [`26566773`](https://etherscan.io/block/26566773)).
+`3,429,824` unique, stop-free [labels.json](https://github.com/adraffy/ens-labels/raw/master/labels.json) (49.4MB) as of `2026-12-13` collected from ENS contract events, primary name records, and the [LabelStore](https://etherscan.io/address/0x31e5e081fe38d15b3e8214ba5cb08dc4708b70ba) (`925,107` labels through block [`26624356`](https://etherscan.io/block/26624356)).
 <!-- /summary -->
 
 [**Demo**](https://raffy.xyz/ens/labels.html) ⭐
