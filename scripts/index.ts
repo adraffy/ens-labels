@@ -73,6 +73,7 @@ const head = await client.getBlock({ blockTag: "finalized" });
 const end = stopAt !== undefined && stopAt < head.number ? stopAt : head.number;
 const start = BigInt(getMeta<number>(db, "lastBlock") ?? LABEL_STORE_BLOCK - 1) + 1n;
 let step = BigInt(getMeta<number>(db, "step") ?? 2_000);
+let cap = MAX_STEP; // lowered to the provider's range limit once it rejects a range
 
 console.log(`RPC: ${RPC_URL}`);
 console.log(`LabelStore: ${LABEL_STORE}`);
@@ -112,14 +113,17 @@ for (let from = start; from <= end && !stopping; ) {
 		if (!e || step === 1n) throw err;
 		const hint = e.range;
 		step = hint && hint[0] === from && hint[1] >= from && hint[1] < to ? hint[1] - from + 1n : step / 2n;
-		console.log(`  too large, retry with ${step} blocks (${e.message})`);
+		// a range limit is fixed, so don't grow past it again; too many results is
+		// specific to these blocks, so sparser blocks can still grow
+		if (!e.results && step < cap) cap = step;
+		console.log(`  ${e.results ? "too many results" : "range too large"}, retry with ${step} blocks (${e.message})`);
 		continue;
 	}
 	const added = commit(logs, to);
 	events += logs.length;
 	const pct = Number((10000n * (to - start + 1n)) / (end - start + 1n)) / 100;
 	console.log(`[${pct.toFixed(1).padStart(5)}%] ${from}-${to} (${to - from + 1n}): ${logs.length} events, +${added}`);
-	if (logs.length < GROW_BELOW) step = step * 2n < MAX_STEP ? step * 2n : MAX_STEP;
+	if (logs.length < GROW_BELOW) step = step * 2n < cap ? step * 2n : cap;
 	from = to + 1n;
 }
 

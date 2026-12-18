@@ -41,7 +41,7 @@ Other scripts: `index [--to <block>]`, `labels`, `distribution`, `chart`, `readm
 
 - Index only up to the `finalized` block, so reorgs can't affect stored data.
 - Each block range commits in one transaction together with `lastBlock`. Keep it that way: it's what makes ^C and crashes safe to resume.
-- The range size adapts. Shrink it on provider limit errors (use the suggested range when the error gives one) and on viem's response-size limit.
+- The range size adapts. Shrink it on provider limit errors (use the suggested range when the error gives one) and on viem's response-size limit. A block-range limit is fixed, so the range never grows past it again that run; a too-many-results error only shrinks the current query.
 - Labels are hashed as raw bytes. Don't use viem's `labelhash()` for stored labels: it maps `""` to zero and decodes `[hex]` labels.
 
 ## Generated content
